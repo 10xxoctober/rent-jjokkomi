@@ -3597,6 +3597,8 @@ body.modal-open .toast-wrap, body.panel-open .toast-wrap { top: calc(8px + env(s
     });
   }
   function borrowAndPay(shortage, owe) {
+    // 모달이 열린 사이 콩이 불어나 부족분이 해소됐으면 대출 없이 그냥 낸다
+    if (S.wallet.beans >= RENT) { payRent(); return; }
     S.stats.loan = (S.stats.loan || 0) + owe;
     S.stats.credit = clamp(S.stats.credit - 10, 0, 1000);
     S.wallet.beans += shortage;
